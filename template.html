@@ -1,0 +1,376 @@
+<style>
+.pz-sal *{box-sizing:border-box;margin:0;padding:0}
+.pz-sal{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#111;background:#fff;max-width:680px;margin:0 auto;padding:1.5rem 1rem 3rem;-webkit-font-smoothing:antialiased;line-height:1.45}
+.pz-sal .head{margin-bottom:1.25rem}
+.pz-sal .head h2{font-size:24px;font-weight:700;line-height:1.2;color:#111;margin-bottom:.4rem;text-wrap:balance}
+.pz-sal .head p{font-size:14px;color:#555}
+.pz-sal .upd{display:inline-block;margin-top:9px;font-size:12px;font-weight:600;color:#bb0501;background:#fdf1f1;border:1px solid #f5c4c3;border-radius:20px;padding:3px 11px}
+.pz-sal .seg{display:grid;grid-template-columns:repeat(3,1fr);background:#f2f2f2;border-radius:8px;padding:3px;margin-bottom:14px}
+.pz-sal .seg button{font-family:inherit;font-size:14px;font-weight:600;color:#555;background:transparent;border:0;border-radius:6px;padding:11px 4px;cursor:pointer;min-height:44px}
+.pz-sal .seg button.on{background:#fff;color:#bb0501;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.pz-sal .sub{display:flex;gap:20px;border-bottom:1px solid #e4e4e4;margin-bottom:1.4rem}
+.pz-sal .sub button{font-family:inherit;font-size:14px;font-weight:600;color:#666;background:none;border:0;border-bottom:2px solid transparent;padding:10px 0;margin-bottom:-1px;cursor:pointer;min-height:44px}
+.pz-sal .sub button.on{color:#111;border-bottom-color:#bb0501}
+.pz-sal button:focus-visible,.pz-sal summary:focus-visible,.pz-sal input:focus-visible,.pz-sal select:focus-visible{outline:2px solid #bb0501;outline-offset:2px}
+.pz-sal .hide{display:none!important}
+.pz-sal .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin-bottom:14px}
+@media(max-width:480px){.pz-sal .row2{grid-template-columns:1fr}.pz-sal .row2.keep{grid-template-columns:1fr 1fr}}
+.pz-sal .field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.pz-sal .field label{font-size:13px;color:#444;font-weight:600}
+.pz-sal .hint{font-size:12px;color:#6b6b6b}
+.pz-sal .field input,.pz-sal .field select{font-size:16px;font-family:inherit;padding:10px 11px;border:1px solid #c9c9c9;border-radius:6px;background-color:#fff;color:#111;outline:none;appearance:none;-webkit-appearance:none;width:100%;min-height:44px;height:44px;box-shadow:none;margin:0;touch-action:manipulation}
+.pz-sal .field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23777' d='M5 6L0 0h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:28px;text-overflow:ellipsis}
+.pz-sal .field input:focus,.pz-sal .field select:focus{border-color:#bb0501;box-shadow:0 0 0 3px rgba(187,5,1,.12)}
+.pz-sal .field input.pzs-active{border-color:#bb0501!important;box-shadow:0 0 0 3px rgba(187,5,1,.2)!important;background-color:#fdf6f6!important}
+.pz-sal .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#222;padding:9px 0;cursor:pointer;min-height:44px;margin-bottom:6px}
+.pz-sal .chk input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:#bb0501;appearance:auto;-webkit-appearance:auto}
+.pz-sal .chk small{display:block;font-size:12px;color:#6b6b6b}
+.pz-sal details{border:1px solid #e4e4e4;border-radius:8px;margin:4px 0 14px}
+.pz-sal summary{font-size:14px;font-weight:600;color:#222;padding:12px 14px;cursor:pointer;min-height:44px}
+.pz-sal details[open]>summary{border-bottom:1px solid #eee}
+.pz-sal .in{padding:14px 14px 2px}
+.pz-sal .res{border-top:1px solid #e4e4e4;margin-top:1.4rem;padding-top:1.4rem}
+.pz-sal .vacio{font-size:14px;color:#666;background:#f7f7f7;border-radius:8px;padding:16px}
+.pz-sal .big{border:1px solid #e4e4e4;border-radius:8px 8px 0 0;padding:18px}
+.pz-sal .big-l{font-size:14px;color:#555;font-weight:600}
+.pz-sal .big-v{font-size:36px;font-weight:700;color:#14602e;line-height:1.1;margin-top:5px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.pz-sal .big-v.gasto{color:#111}
+.pz-sal .big-s{font-size:13px;color:#555;margin-top:7px}
+.pz-sal .lista{border:1px solid #e4e4e4;border-top:0}
+.pz-sal .lista:last-of-type{border-radius:0 0 8px 8px}
+.pz-sal .lh{display:flex;justify-content:space-between;gap:10px;background:#f7f7f7;padding:9px 18px;font-size:13px;font-weight:700;color:#222;font-variant-numeric:tabular-nums}
+.pz-sal .f{display:flex;justify-content:space-between;gap:14px;padding:11px 18px;border-top:1px solid #f0f0f0;font-size:14px}
+.pz-sal .f div{min-width:0}
+.pz-sal .f small{display:block;font-size:12px;color:#6b6b6b;margin-top:2px;overflow-wrap:anywhere}
+.pz-sal .f b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pz-sal .f.menos b{color:#a30400}
+.pz-sal .nota{font-size:13px;line-height:1.5;border-radius:8px;padding:11px 14px;margin-top:10px;background:#fffaf0;border:1px solid #f0dfae;color:#5c4200}
+.pz-sal .nota.est{background:#fdf1f1;border-color:#f5c4c3;color:#7a0300}
+.pz-sal h3{font-size:18px;font-weight:700;margin:2.2rem 0 .7rem;color:#111}
+.pz-sal table{width:100%;border-collapse:collapse;font-size:14px;border:0}
+.pz-sal td{padding:10px 0;border:0;border-bottom:1px solid #eee;vertical-align:top;text-align:left}
+.pz-sal td:last-child{text-align:right;font-weight:600;white-space:nowrap;padding-left:12px;font-variant-numeric:tabular-nums}
+.pz-sal td small{display:block;font-size:12px;color:#6b6b6b;font-weight:400}
+.pz-sal details p{font-size:14px;color:#333;line-height:1.6;padding:12px 14px}
+.pz-sal .faq details{margin:0 0 8px}
+.pz-sal .foot a{color:#bb0501}
+.pz-sal .foot{font-size:12px;color:#666;margin-top:1.8rem;line-height:1.6}
+.pzs-sheet{display:none;position:fixed!important;bottom:0!important;left:0!important;right:0!important;width:100vw!important;background:#f8fafc!important;border-top:1px solid #e2e8f0;z-index:999999!important;padding:6px 8px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.25);transform:translateY(110%);visibility:hidden;transition:transform .2s cubic-bezier(.1,.9,.2,1),visibility .2s;user-select:none;-webkit-user-select:none;touch-action:manipulation;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;box-sizing:border-box}
+.pzs-sheet *{box-sizing:border-box;margin:0}
+.pzs-sheet.pzs-use{display:block}
+.pzs-sheet.on{transform:translateY(0)!important;visibility:visible}
+.pzs-top{display:flex;justify-content:space-between;gap:6px;padding:4px 4px 8px}
+.pzs-top button{background:#f1f5f9;border:1px solid #cbd5e1;color:#334155;font-size:15px;font-weight:600;min-width:52px;height:44px;border-radius:6px;font-family:inherit;padding:0 12px;touch-action:manipulation}
+.pzs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pzs-grid button{background:#fff;border:1px solid #cbd5e1;border-radius:8px;font-size:21px;font-weight:500;color:#0f172a;height:50px;font-family:inherit;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pzs-grid button:active,.pzs-top button:active{background:#e2e8f0}
+.pzs-grid .ok{background:#bb0501;color:#fff;font-size:16px;font-weight:600;border-color:#9a0400;grid-row:span 2;height:auto}
+.pzs-grid .ok:active{background:#9a0400}
+@media(prefers-reduced-motion:reduce){.pzs-sheet{transition:none}}
+</style>
+
+<div class="pz-sal" id="pzs">
+  <div class="head">
+    <h2>Calcula tu salario y tu liquidación en Colombia</h2>
+    <p>Según la ley colombiana. Valores en pesos colombianos (COP).</p>
+    <span class="upd">Cifras <span data-v="anio">__V_anio__</span> · actualizado al <span data-v="fecha">__V_fecha__</span></span>
+  </div>
+
+  <div class="seg" role="group" aria-label="¿Quién eres?">
+    <button type="button" data-perfil="empleado" class="on" aria-pressed="true">Empleado</button>
+    <button type="button" data-perfil="empleador" aria-pressed="false">Empleador</button>
+    <button type="button" data-perfil="contratista" aria-pressed="false">Contratista</button>
+  </div>
+  <div class="sub" id="pzs-sub" role="group" aria-label="¿Qué quieres calcular?">
+    <button type="button" data-n="0" class="on" aria-pressed="true">Mi salario</button>
+    <button type="button" data-n="1" aria-pressed="false">Mi liquidación</button>
+  </div>
+
+  <!-- MI SALARIO -->
+  <div data-panel="salario">
+    <div class="row2">
+      <div class="field"><label for="s-sueldo">Sueldo mensual</label><input type="text" id="s-sueldo" data-t="int" autocomplete="off"><span class="hint">Antes de descuentos y sin auxilio de transporte.</span></div>
+      <div class="field"><label for="s-mes">Mes que quieres calcular</label><select id="s-mes"></select></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="s-per">Ver el resultado</label><select id="s-per"><option value="1">Por mes</option><option value="2">Por quincena</option></select></div>
+    </div>
+    <label class="chk" id="s-aux-w"><input type="checkbox" id="s-aux" checked><span>Recibo auxilio de transporte<small>Aplica hasta dos salarios mínimos. No se paga si la empresa te transporta.</small></span></label>
+    <label class="chk hide" id="s-int-w"><input type="checkbox" id="s-int"><span>Es salario integral<small>Ya incluye prima, cesantías y recargos.</small></span></label>
+    <label class="chk hide" id="s-tra-w"><input type="checkbox" id="s-tra"><span>Estoy en el régimen de transición pensional<small>Mujeres con 750 semanas cotizadas y hombres con 900 antes del 1 de abril de 2027.</small></span></label>
+    <details id="s-horas"><summary>Agregar horas extra y recargos</summary><div class="in"><div class="row2" id="s-hgrid"></div><p class="hint" style="padding:0 0 12px;font-size:12px">Escribe las horas del mes. En "Recargo nocturno" van las horas normales trabajadas de noche, desde las 7 p. m.</p></div></details>
+    <details class="hide" id="s-ded"><summary>Descuentos que bajan la retención</summary><div class="in">
+      <label class="chk"><input type="checkbox" id="s-dep"><span>Tengo personas a cargo<small>Dependientes reportados a la empresa.</small></span></label>
+      <div class="row2"><div class="field"><label for="s-viv">Intereses de vivienda al mes</label><input type="text" id="s-viv" data-t="int" autocomplete="off"></div>
+      <div class="field"><label for="s-pre">Medicina prepagada al mes</label><input type="text" id="s-pre" data-t="int" autocomplete="off"></div></div></div></details>
+  </div>
+
+  <!-- LIQUIDACIÓN -->
+  <div data-panel="liquidacion" class="hide">
+    <div class="row2 keep">
+      <div class="field"><label for="l-ini">Fecha de inicio</label><input type="date" id="l-ini"></div>
+      <div class="field"><label for="l-fin">Último día de trabajo</label><input type="date" id="l-fin"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="l-jor">¿Cómo se trabajaba?</label><select id="l-jor"><option value="mes">Todo el mes</option><option value="dias">Por días</option></select></div>
+      <div class="field" data-jor="mes"><label for="l-sueldo">Último sueldo mensual</label><input type="text" id="l-sueldo" data-t="int" autocomplete="off"><span class="hint">Si cambió en los últimos tres meses, usa el promedio del último año.</span></div>
+      <div class="field hide" data-jor="dias"><label for="l-pago">Pago por día</label><input type="text" id="l-pago" data-t="int" autocomplete="off"></div>
+      <div class="field hide" data-jor="dias"><label for="l-dias">Días trabajados al mes</label><input type="text" id="l-dias" data-t="dec" autocomplete="off"></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="l-aux" checked><span>Con auxilio de transporte<small>Suma para cesantías y prima, hasta dos salarios mínimos.</small></span></label>
+    <div class="row2">
+      <div class="field"><label for="l-mot">¿Por qué terminó?</label><select id="l-mot"><option value="renuncia">Renuncia</option><option value="sin_justa">Despido sin justa causa</option><option value="justa">Despido con justa causa</option><option value="vence">Se venció el contrato o terminó la obra</option><option value="mutuo">Mutuo acuerdo</option><option value="prueba">Período de prueba</option><option value="culpa_empleador">Renuncia por culpa del empleador</option></select></div>
+      <div class="field hide" id="l-tipo-w"><label for="l-tipo">Tipo de contrato</label><select id="l-tipo"><option value="indefinido">Término indefinido</option><option value="fijo">Término fijo</option><option value="obra">Obra o labor</option></select></div>
+      <div class="field hide" id="l-ven-w"><label for="l-ven">¿Cuándo debía terminar?</label><input type="date" id="l-ven"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="l-vac">Vacaciones ya disfrutadas</label><input type="text" id="l-vac" data-t="dec" autocomplete="off" placeholder="0"><span class="hint">En días hábiles, durante todo el contrato.</span></div>
+      <div class="field"><label for="l-pend">Días de salario sin pagar</label><input type="text" id="l-pend" data-t="dec" autocomplete="off" placeholder="0"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="l-prima">Prima de servicios</label><select id="l-prima"><option value="al_dia">Pagada hasta el semestre anterior</option><option value="debe_anterior">También deben la del semestre anterior</option><option value="pagada">Ya pagaron la de este semestre</option></select></div>
+      <div class="field hide" id="l-ces-w"><label for="l-ces">Cesantías de <span id="l-ces-a">2026</span></label><select id="l-ces"><option value="no">Ya consignadas, con intereses pagados</option><option value="solo">Faltan las cesantías</option><option value="todo">Faltan cesantías e intereses</option></select></div>
+      <div class="field hide" id="l-sant-w"><label for="l-sant">Sueldo mensual en <span id="l-sant-a">2026</span></label><input type="text" id="l-sant" data-t="int" autocomplete="off"></div>
+    </div>
+    <details><summary>Comisiones, horas extra o salario integral</summary><div class="in"><div class="row2">
+      <div class="field"><label for="l-com">Comisiones, promedio mensual</label><input type="text" id="l-com" data-t="int" autocomplete="off"></div>
+      <div class="field"><label for="l-ext">Extras y recargos, promedio mensual</label><input type="text" id="l-ext" data-t="int" autocomplete="off"></div></div>
+      <label class="chk"><input type="checkbox" id="l-int"><span>Es salario integral</span></label></div></details>
+  </div>
+
+  <!-- COSTO -->
+  <div data-panel="costo" class="hide">
+    <div class="row2">
+      <div class="field"><label for="c-tipo">¿Quién contrata?</label><select id="c-tipo"><option value="empresa">Empresa</option><option value="natural2">Persona natural con 2 o más trabajadores</option><option value="natural1">Persona natural con 1 trabajador</option><option value="hogar">Hogar (servicio doméstico)</option><option value="esal">Entidad sin ánimo de lucro</option></select></div>
+      <div class="field"><label for="c-jor">¿Cómo va a trabajar?</label><select id="c-jor"><option value="mes">Todo el mes</option><option value="dias">Por días</option></select></div>
+      <div class="field" data-jor="mes"><label for="c-sueldo">Sueldo mensual</label><input type="text" id="c-sueldo" data-t="int" autocomplete="off"></div>
+      <div class="field hide" data-jor="dias"><label for="c-pago">Pago por día</label><input type="text" id="c-pago" data-t="int" autocomplete="off"></div>
+      <div class="field hide" data-jor="dias"><label for="c-dias">Días trabajados al mes</label><input type="text" id="c-dias" data-t="dec" autocomplete="off"></div>
+      <div class="field"><label for="c-arl">Riesgo del trabajo (ARL)</label><select id="c-arl"></select></div>
+      <div class="field"><label for="c-mes">Mes que quieres calcular</label><select id="c-mes"></select></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="c-aux" checked><span>Con auxilio de transporte<small>Obligatorio hasta dos salarios mínimos, salvo que la persona viva donde trabaja o tú pongas el transporte.</small></span></label>
+    <label class="chk hide" id="c-int-w"><input type="checkbox" id="c-int"><span>Es salario integral</span></label>
+    <details><summary>Agregar comisiones, extras y recargos</summary><div class="in"><div class="row2"><div class="field"><label for="c-var">Promedio mensual</label><input type="text" id="c-var" data-t="int" autocomplete="off"></div></div></div></details>
+  </div>
+
+  <!-- CONTRATISTA -->
+  <div data-panel="contratista" class="hide">
+    <div class="row2">
+      <div class="field"><label for="h-hon">Honorarios del mes, sin IVA</label><input type="text" id="h-hon" data-t="int" autocomplete="off"><span class="hint">Si tienes varios contratos, suma todos.</span></div>
+      <div class="field"><label for="h-mes">Mes que quieres calcular</label><select id="h-mes"></select></div>
+      <div class="field"><label for="h-arl">Riesgo del trabajo (ARL)</label><select id="h-arl"></select></div>
+      <div class="field"><label for="h-modo">Retención en la fuente</label><select id="h-modo"><option value="tabla">No voy a restar costos y gastos</option><option value="0.11">Honorarios, 11 %</option><option value="0.10">Honorarios, 10 %</option><option value="0.06">Servicios, 6 %</option><option value="0.04">Servicios, 4 %</option><option value="0">Sin retención</option></select><span class="hint">Si restas costos y gastos, elige la tarifa que te aplica el contratante.</span></div>
+    </div>
+    <label class="chk hide" id="h-tra-w"><input type="checkbox" id="h-tra"><span>Estoy en el régimen de transición pensional<small>Mujeres con 750 semanas cotizadas y hombres con 900 antes del 1 de abril de 2027.</small></span></label>
+    <label class="chk hide" id="h-dep-w"><input type="checkbox" id="h-dep"><span>Tengo personas a cargo<small>Baja la retención si lo reportas al contratante.</small></span></label>
+  </div>
+
+  <div class="res" id="pzs-res" aria-live="polite"></div>
+
+  <h3>Cifras laborales <span data-v="anio">__V_anio__</span> en Colombia</h3>
+  <table><tbody>
+    <tr><td>Salario mínimo mensual<small data-v="smmlv_n">__V_smmlv_n__</small></td><td data-v="smmlv">__V_smmlv__</td></tr>
+    <tr><td>Auxilio de transporte<small data-v="auxilio_n">__V_auxilio_n__</small></td><td data-v="auxilio">__V_auxilio__</td></tr>
+    <tr><td>Mínimo más auxilio</td><td data-v="total">__V_total__</td></tr>
+    <tr><td>Hora ordinaria con el mínimo<small>Jornada de <span data-v="horas">__V_horas__</span> horas semanales</small></td><td data-v="hora">__V_hora__</td></tr>
+    <tr><td>Salario integral mínimo<small>13 salarios mínimos</small></td><td data-v="integral">__V_integral__</td></tr>
+    <tr><td>UVT<small data-v="uvt_n">__V_uvt_n__</small></td><td data-v="uvt">__V_uvt__</td></tr>
+  </tbody></table>
+
+  <div class="faq">
+    <h3>Preguntas frecuentes</h3>
+    <details><summary>¿Cómo se calcula la liquidación en Colombia?</summary><p>Se suman las cesantías, sus intereses, la prima de servicios, las vacaciones sin disfrutar y el salario pendiente. Si hubo despido sin justa causa, también la indemnización. Las cesantías y la prima se calculan sobre el sueldo más el auxilio de transporte; las vacaciones, solo sobre el sueldo.</p></details>
+    <details><summary>¿Si renuncio me pagan liquidación?</summary><p>Sí. Al renunciar recibes todas las prestaciones, las vacaciones y el salario pendiente. Lo único que no se paga es la indemnización por despido.</p></details>
+    <details><summary>¿Cuánto le queda a quien gana el salario mínimo en <span data-v="anio">__V_anio__</span>?</summary><p>Con auxilio de transporte recibe <span data-v="neto">__V_neto__</span> al mes, después de descontar 4 % de salud y 4 % de pensión. El auxilio no tiene descuentos.</p></details>
+    <details><summary>¿Cuándo deben pagar la liquidación?</summary><p>Al terminar el contrato. Si el empleador no paga, la ley prevé una sanción de un día de salario por cada día de retraso, que esta calculadora no incluye. Un juez decide si procede.</p></details>
+    <details><summary>¿Un contratista tiene derecho a liquidación?</summary><p>No. El contrato de prestación de servicios no genera cesantías, prima ni vacaciones. Si en la práctica cumples horario y recibes órdenes, puede existir un contrato laboral; consulta al Ministerio del Trabajo.</p></details>
+  </div>
+
+  <p class="foot">Estimación informativa según el Código Sustantivo del Trabajo, la Ley 2466 de 2025, la Ley 100 de 1993, la Ley 2381 de 2024 y el Estatuto Tributario. No incluye incapacidades, licencias, embargos ni sanciones por mora, y no reemplaza la asesoría legal. Tus datos no salen de este dispositivo. También puedes consultar la <a href="https://calculadoralaboral.mintrabajo.gov.co/inicio" target="_blank" rel="noopener">Calculadora Laboral del Ministerio del Trabajo</a>.</p>
+</div>
+
+<div class="pzs-sheet" id="pzs-sheet" aria-hidden="true">
+  <div class="pzs-top"><button type="button" id="pzs-prev" aria-label="Campo anterior">←</button><button type="button" id="pzs-next" aria-label="Campo siguiente">→</button><button type="button" id="pzs-ce">Borrar todo</button></div>
+  <div class="pzs-grid">
+    <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="del" aria-label="Borrar">⌫</button>
+    <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k=",">,</button>
+    <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" class="ok" data-k="ok">Listo</button>
+    <button type="button" data-k="00">00</button><button type="button" data-k="0">0</button><button type="button" data-k="000">000</button>
+  </div>
+</div>
+
+<script>
+(function(){
+/*__MOTOR__*/
+var D=/*__DATA__*/null,URL_DATOS='__DATA_URL__';
+function g(i){return document.getElementById(i);}
+var raiz=g('pzs'),MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function qa(s,r){return Array.prototype.slice.call((r||raiz).querySelectorAll(s));}
+var nf=new Intl.NumberFormat('es-CO',{maximumFractionDigits:0});
+function cop(n){return '$'+nf.format(Math.round(n));}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function num(id){var v=g(id).value.replace(/\./g,'').replace(',','.');return v?(parseFloat(v)||0):0;}
+function chk(id){return g(id).checked&&!g(id).closest('.hide');}
+function ver(id,si){g(id).classList.toggle('hide',!si);}
+function hoy(){var d=new Date(),q=(location.search||'').match(/pzsfecha=(\d{4}-\d\d-\d\d)/);return q?q[1]:d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+
+/* ── textos con cifras ── */
+var ESTADO={acordado:'Acordado, pendiente de decreto',proyecto:'Proyecto, pendiente de resolución'};
+function cifras(){
+  var f=D.meta.anio+'-01-01',R=PZMotor.reglas(D,f),S=R.smmlv.v,A=R.auxilio.v,a=D.meta.actualizado.split('-');
+  function n(x){return ESTADO[x.estado]||x.norma;}
+  var V={anio:D.meta.anio,fecha:+a[2]+' de '+MES[a[1]-1]+' de '+a[0],smmlv:cop(S),auxilio:cop(A),total:cop(S+A),hora:cop(S/R.jornada.divisor),horas:R.jornada.horas,integral:cop(S*D.topes.integral_min),uvt:cop(R.uvt.v),
+    smmlv_n:n(R.smmlv),auxilio_n:n(R.auxilio),uvt_n:n(R.uvt),neto:cop(PZMotor.salario(D,{fecha:f,sueldo:S,auxilio:true}).total)};
+  qa('[data-v]').forEach(function(e){var k=e.getAttribute('data-v');if(k in V)e.textContent=V[k];});
+}
+function opciones(){
+  var ini=D.meta.mes_inicial.split('-'),y=+ini[0],m=+ini[1],h='',act=hoy().slice(0,7),def=D.meta.anio+'-01';
+  if(act>def)def=act;if(def>D.meta.anio+'-12')def=D.meta.anio+'-12';
+  while(y<=D.meta.anio){var k=y+'-'+(m<10?'0':'')+m;h+='<option value="'+k+'-15">'+MES[m-1].charAt(0).toUpperCase()+MES[m-1].slice(1)+' de '+y+'</option>';if(++m>12){m=1;y++;}}
+  ['s-mes','c-mes','h-mes'].forEach(function(id){var e=g(id),p=e.value;e.innerHTML=h;e.value=p||def+'-15';});
+  ['c-arl','h-arl'].forEach(function(id){var e=g(id),p=e.value||'0';e.innerHTML=D.arl.map(function(a,i){return '<option value="'+i+'">'+a.clase+' · '+esc(a.ej)+'</option>';}).join('');e.value=p;});
+  var min=PZMotor.vig(D.smmlv,D.meta.anio+'-01-01').v;
+  ['s-sueldo','c-sueldo','l-sueldo'].forEach(function(id){g(id).placeholder='Ej.: '+nf.format(min);});
+  g('h-hon').placeholder='Ej.: 5.000.000';
+}
+
+/* ── navegación ── */
+var SUB={empleado:[['Mi salario','salario'],['Mi liquidación','liquidacion']],empleador:[['Costo mensual','costo'],['Liquidar a un trabajador','liquidacion']],contratista:[]};
+var perfil='empleado',panel='salario',cual={empleado:0,empleador:0};
+function ir(p,n){
+  perfil=p;if(n!==undefined)cual[p]=n;var s=SUB[p];
+  panel=s.length?s[cual[p]][1]:'contratista';
+  qa('[data-perfil]').forEach(function(b){var on=b.getAttribute('data-perfil')===p;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  ver('pzs-sub',s.length);
+  qa('#pzs-sub button').forEach(function(b,i){if(s[i])b.textContent=s[i][0];var on=i===cual[p];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  qa('[data-panel]').forEach(function(e){e.classList.toggle('hide',e.getAttribute('data-panel')!==panel);});
+  calc();
+}
+function jornada(pre){
+  var d=g(pre+'-jor').value==='dias',pan=g(pre+'-jor').closest('[data-panel]');
+  qa('[data-jor]',pan).forEach(function(e){e.classList.toggle('hide',(e.getAttribute('data-jor')==='dias')!==d);});
+  return d?{dias:Math.min(num(pre+'-dias'),30),pago:num(pre+'-pago')}:null;
+}
+
+/* ── resultado ── */
+function detalle(x,c){var d=x.d.replace(/\$(hora|ibc|base|bp|ant|dia|dv|ds)\b/g,function(_,k){return cop(c[k]);});return (d?esc(d):'')+(d&&x.n?' · ':'')+(x.n?esc(x.n):'');}
+function bloque(t,filas,c,div,menos){
+  if(!filas.length)return '';var s=0;filas.forEach(function(x){s+=x.v;});
+  return '<div class="lista"><div class="lh"><span>'+t+'</span><span>'+(menos?'−':'')+cop(s/div)+'</span></div>'+filas.map(function(x){var d=detalle(x,c);return '<div class="f'+(menos?' menos':'')+'"><div>'+esc(x.l)+(d?'<small>'+d+'</small>':'')+'</div><b>'+(menos?'−':'')+cop(x.v/div)+'</b></div>';}).join('')+'</div>';
+}
+function grande(l,v,s,g2){return '<div class="big"><div class="big-l">'+l+'</div><div class="big-v'+(g2?' gasto':'')+'">'+cop(v)+'</div>'+(s?'<div class="big-s">'+s+'</div>':'')+'</div>';}
+function notas(r){
+  var h=r.avisos.map(function(a){return '<div class="nota">'+esc(a)+'</div>';}).join(''),p=[];
+  if(r.R.smmlv.estado!=='vigente'||r.R.auxilio.estado!=='vigente')p.push('El salario mínimo y el auxilio de '+r.R.smmlv.desde.slice(0,4)+' ya se acordaron, pero falta el decreto.');
+  if(r.usaUvt&&r.R.uvt.estado!=='vigente')p.push('La retención usa la UVT que propuso la DIAN, aún sin resolución definitiva.');
+  if(p.length)h+='<div class="nota est">'+p.join(' ')+'</div>';
+  (D.avisos||[]).forEach(function(a){if((!a.paneles||a.paneles.indexOf(panel)>-1)&&(!a.desde||r.R.fecha>=a.desde)&&(!a.hasta||r.R.fecha<=a.hasta))h+='<div class="nota">'+esc(a.texto)+'</div>';});
+  return h;
+}
+function vacio(t){g('pzs-res').innerHTML='<div class="vacio">'+t+'</div>';}
+
+var CALC={
+  salario:function(){
+    var f=g('s-mes').value,su=num('s-sueldo'),R=PZMotor.reglas(D,f),S=R.smmlv.v;
+    ver('s-aux-w',su<=S*R.auxilio.tope);ver('s-int-w',su>=S*D.topes.integral_min*.9);ver('s-tra-w',su>=S*4&&!!R.solidaridad.transicion_usa_anterior);ver('s-ded',su>=R.uvt.v*95);
+    var integ=chk('s-int');ver('s-horas',!integ);
+    if(!su)return vacio('Escribe tu sueldo para ver cuánto te llega.');
+    var h={};PZMotor.HORAS.forEach(function(x){h[x[0]]=num('s-h-'+x[0]);});
+    var r=PZMotor.salario(D,{fecha:f,sueldo:su,auxilio:chk('s-aux'),integral:integ,transicion:chk('s-tra'),horas:h,dependientes:chk('s-dep'),vivienda:num('s-viv'),prepagada:num('s-pre')});
+    var q=+g('s-per').value,c={hora:r.hora,ibc:r.ibc,base:r.base};
+    g('pzs-res').innerHTML=grande(q===2?'Te llega cada quincena':'Te llega al mes',r.total/q,q===2?'Promedio: al mes son '+cop(r.total)+'. Si tu empresa hace todos los descuentos en una sola quincena, los pagos serán distintos.':'De '+cop(r.devengado)+' te descuentan '+cop(r.descuentos)+'.')+
+      bloque('Recibes',r.mas,c,q)+bloque('Te descuentan',r.menos,c,q,true)+notas(r);
+  },
+  liquidacion:function(){
+    var yo=perfil==='empleado',a=g('l-ini').value,b=g('l-fin').value,pd=jornada('l'),su=num('l-sueldo'),mot=g('l-mot').value,ind=mot==='sin_justa'||mot==='culpa_empleador';
+    ver('l-tipo-w',ind);ver('l-ven-w',ind&&g('l-tipo').value!=='indefinido');
+    var y=b?+b.slice(0,4):D.meta.anio,cruza=!!a&&!!b&&a<y+'-01-01',ya=y-1;
+    ver('l-ces-w',cruza);g('l-ces-a').textContent=ya;g('l-sant-a').textContent=ya;
+    var ces=cruza?g('l-ces').value:'no',sem=b&&b.slice(5)<'07-01';
+    ver('l-sant-w',!pd&&cruza&&(ces!=='no'||(g('l-prima').value==='debe_anterior'&&sem)));
+    if(!a||!b)return vacio('Escribe las fechas de inicio y de retiro para calcular la liquidación.');
+    if(a>b)return vacio('La fecha de inicio es posterior al último día de trabajo. Revisa las fechas.');
+    if(b<D.meta.retiro_desde)return vacio('Esta calculadora cubre retiros desde el 1 de enero de '+D.meta.retiro_desde.slice(0,4)+'.');
+    if(b>D.meta.anio+'-12-31')return vacio('Todavía no hay cifras para '+y+'. Usa una fecha de '+D.meta.anio+' o anterior.');
+    if(pd?!(pd.dias&&pd.pago):!su)return vacio(pd?'Escribe el pago por día y los días trabajados al mes.':'Escribe el último sueldo mensual.');
+    var r=PZMotor.liquidacion(D,{inicio:a,retiro:b,sueldo:su,porDias:pd,auxilio:g('l-aux').checked,integral:g('l-int').checked,comisiones:num('l-com'),extras:num('l-ext'),motivo:mot,tipo:g('l-tipo').value,finContrato:g('l-ven').value,vacTomadas:num('l-vac'),diasSinPagar:num('l-pend'),prima:g('l-prima').value,cesantias:ces,sueldoAnt:pd?pd.dias*pd.pago:num('l-sant')});
+    g('l-sant').placeholder=nf.format(r.sueldoAnt);
+    if(r.dias>360&&!g('l-vac').value)r.avisos.push((yo?'No escribiste':'No se escribieron')+' vacaciones disfrutadas, así que se calculan las de todo el contrato. Si hubo descanso, agrégalo.');
+    if(cruza&&ces==='no'&&b<y+'-02-15')r.avisos.push('El plazo para consignar las cesantías de '+ya+' es el 14 de febrero de '+y+'. Si no las han consignado, cámbialo arriba: se suman a la liquidación.');
+    var c={bp:r.base,ant:r.baseAnt,dia:r.dia,dv:r.dv,ds:r.ds};
+    g('pzs-res').innerHTML=grande(yo?'Te deben pagar':'Debes pagar',r.total,'Por '+nf.format(r.dias)+' días de contrato, en años de 360 días.',!yo)+
+      bloque('Liquidación',r.filas,c,1)+bloque('Descuentos',r.desc,c,1,true)+notas(r);
+  },
+  costo:function(){
+    var f=g('c-mes').value,pd=jornada('c'),su=num('c-sueldo'),S=PZMotor.vig(D.smmlv,f).v;
+    ver('c-int-w',!pd&&su>=S*D.topes.integral_min*.9);
+    if(pd?!(pd.dias&&pd.pago):!su)return vacio(pd?'Escribe el pago por día y los días trabajados al mes.':'Escribe el sueldo para ver cuánto cuesta contratar.');
+    var r=PZMotor.costo(D,{fecha:f,sueldo:su,porDias:pd,variable:num('c-var'),auxilio:g('c-aux').checked,integral:chk('c-int'),arl:+g('c-arl').value,tipo:g('c-tipo').value});
+    var c={ibc:r.ibc,bp:r.bp};
+    g('pzs-res').innerHTML=grande('Te cuesta al mes',r.total,'Pagas '+cop(r.caja)+' cada mes y guardas '+cop(r.total-r.caja)+' para prestaciones.',true)+
+      bloque('Le pagas al trabajador',r.pago,c,1)+bloque('Aportes que pagas tú',r.aportes,c,1)+bloque('Guarda para prestaciones',r.prestaciones,c,1)+
+      '<div class="nota">Además, le descuentas al trabajador '+cop(r.trabajador)+' de sus aportes y los pagas en la planilla. No suma a tu costo. La dotación tampoco está incluida.</div>'+notas(r);
+  },
+  contratista:function(){
+    var f=g('h-mes').value,H=num('h-hon'),m=g('h-modo').value,R=PZMotor.reglas(D,f);
+    ver('h-tra-w',H*D.topes.contratista_base>=R.smmlv.v*4&&!!R.solidaridad.transicion_usa_anterior);ver('h-dep-w',m==='tabla'&&H>=R.uvt.v*95);
+    if(!H)return vacio('Escribe tus honorarios para ver cuánto te queda.');
+    var r=PZMotor.contratista(D,{fecha:f,honorarios:H,arl:+g('h-arl').value,modo:m==='tabla'?m:+m,transicion:chk('h-tra'),dependientes:chk('h-dep')});
+    g('pzs-res').innerHTML=grande('Te queda al mes',r.total,'De '+cop(H)+' salen '+cop(r.descuentos)+' en aportes'+(r.usaUvt||+m?' y retención':'')+'.')+
+      bloque('Recibes',r.mas,{},1)+bloque('Pagas o te descuentan',r.menos,{ibc:r.ibc,base:r.base},1,true)+
+      '<div class="nota">La prestación de servicios no genera prima, cesantías ni vacaciones. Tampoco se restan aquí el ICA ni otros impuestos municipales.</div>'+notas(r);
+  }
+};
+function calc(){CALC[panel]();}
+
+/* ── campos ── */
+g('s-hgrid').innerHTML=PZMotor.HORAS.map(function(x){return '<div class="field"><label for="s-h-'+x[0]+'">'+x[1]+'</label><input type="text" id="s-h-'+x[0]+'" data-t="dec" autocomplete="off" placeholder="0"></div>';}).join('');
+function fmt(v,t){
+  if(t==='int'){var d=v.replace(/[^0-9]/g,'').replace(/^0+(?=\d)/,'').slice(0,12);return d?nf.format(+d):'';}
+  v=v.replace(/\./g,',').replace(/[^0-9,]/g,'');var k=v.indexOf(',');return k<0?v:v.slice(0,k+1)+v.slice(k+1).replace(/,/g,'').slice(0,2);
+}
+var CAMPOS=qa('input[data-t]'),TACTIL=(('ontouchstart' in window)||navigator.maxTouchPoints>0)&&Math.min(window.innerWidth,screen.width||9999)<768;
+CAMPOS.forEach(function(e){
+  var t=e.getAttribute('data-t');e.setAttribute('inputmode',TACTIL?'none':(t==='int'?'numeric':'decimal'));
+  if(TACTIL){e.setAttribute('readonly','readonly');return;}
+  e.addEventListener('input',function(){
+    var v=e.value,n=v.slice(0,e.selectionStart).replace(/[^0-9,]/g,'').length,f=fmt(v,t),p=0,c=0;
+    e.value=f;while(p<f.length&&c<n){if(/[0-9,]/.test(f[p]))c++;p++;}
+    try{e.setSelectionRange(p,p);}catch(x){}
+  });
+});
+raiz.addEventListener('input',calc);raiz.addEventListener('change',calc);
+qa('[data-perfil]').forEach(function(b){b.addEventListener('click',function(){ir(b.getAttribute('data-perfil'));});});
+qa('#pzs-sub button').forEach(function(b){b.addEventListener('click',function(){ir(perfil,+b.getAttribute('data-n'));});});
+
+/* ── teclado del celular ── */
+var hoja=g('pzs-sheet'),act=null;
+document.body.appendChild(hoja);
+function visibles(){return CAMPOS.filter(function(e){return e.offsetParent!==null;});}
+function abrir(e){if(act)act.classList.remove('pzs-active');act=e;e.classList.add('pzs-active');hoja.classList.add('on');hoja.setAttribute('aria-hidden','false');
+  setTimeout(function(){var r=e.getBoundingClientRect(),lim=window.innerHeight-hoja.offsetHeight-60;if(r.bottom>lim||r.top<70)window.scrollBy({top:r.top-Math.max(90,lim/2),behavior:'smooth'});},60);}
+function cerrar(){if(act)act.classList.remove('pzs-active');act=null;hoja.classList.remove('on');hoja.setAttribute('aria-hidden','true');}
+function mover(d){var l=visibles(),n=l[l.indexOf(act)+d];if(n)abrir(n);}
+if(TACTIL){
+  hoja.classList.add('pzs-use');
+  CAMPOS.forEach(function(e){e.addEventListener('click',function(){abrir(e);});});
+  document.addEventListener('click',function(ev){if(act&&!hoja.contains(ev.target)&&CAMPOS.indexOf(ev.target)<0)cerrar();});
+  hoja.addEventListener('click',function(ev){
+    var b=ev.target.closest('[data-k]');if(!b||!act)return;var k=b.getAttribute('data-k');
+    if(k==='ok')return cerrar();
+    act.value=fmt(k==='del'?act.value.slice(0,-1):act.value+k,act.getAttribute('data-t'));calc();
+  });
+  g('pzs-prev').addEventListener('click',function(){mover(-1);});g('pzs-next').addEventListener('click',function(){mover(1);});
+  g('pzs-ce').addEventListener('click',function(){if(act){act.value='';calc();}});
+}
+
+/* ── arranque y datos frescos ── */
+function pintar(){cifras();opciones();calc();}
+pintar();
+function sirve(d){return d&&d.meta&&d.meta.actualizado>=D.meta.actualizado&&['smmlv','auxilio','uvt','jornada','dominical','salud','pension','solidaridad','exoneracion','retencion','arl'].every(function(k){return Array.isArray(d[k])&&d[k].length;})&&d.topes&&d.recargos&&d.parafiscales;}
+if(/^https:/.test(URL_DATOS)&&window.fetch)fetch(URL_DATOS+'?v='+Math.floor(Date.now()/3e5)).then(function(r){return r.ok?r.json():null;}).then(function(d){
+  if(!sirve(d))return;var antes=D;D=d;try{pintar();}catch(e){D=antes;pintar();}
+}).catch(function(){});
+})();
+</script>

@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "actualizado": "2026-12-18",
+    "anio": 2027,
+    "mes_inicial": "2026-08",
+    "retiro_desde": "2026-01-01"
+  },
+  "avisos": [
+    {
+      "desde": "2027-01-01",
+      "paneles": ["salario", "costo", "contratista"],
+      "texto": "El Congreso tramita la Ley de Rescate Económico, que subiría el aporte a salud desde tres salarios mínimos y cambiaría la retención en la fuente. Aún no es ley: aquí se calcula con las reglas vigentes."
+    }
+  ],
+  "smmlv": [
+    {"desde": "2025-01-01", "v": 1423500, "estado": "vigente", "norma": "Decreto 1572 de 2024"},
+    {"desde": "2026-01-01", "v": 1750905, "estado": "vigente", "norma": "Decreto 1469 de 2025"},
+    {"desde": "2027-01-01", "v": 1927746, "estado": "acordado", "norma": "Acuerdo del 15 de diciembre de 2026"}
+  ],
+  "auxilio": [
+    {"desde": "2025-01-01", "v": 200000, "tope": 2, "estado": "vigente", "norma": "Decreto 1573 de 2024"},
+    {"desde": "2026-01-01", "v": 249095, "tope": 2, "estado": "vigente", "norma": "Decreto 1470 de 2025"},
+    {"desde": "2027-01-01", "v": 294254, "tope": 2, "estado": "acordado", "norma": "Acuerdo del 15 de diciembre de 2026"}
+  ],
+  "uvt": [
+    {"desde": "2025-01-01", "v": 49799, "estado": "vigente", "norma": "Resolución DIAN 193 de 2024"},
+    {"desde": "2026-01-01", "v": 52374, "estado": "vigente", "norma": "Resolución DIAN 238 de 2025"},
+    {"desde": "2027-01-01", "v": 55673, "estado": "proyecto", "norma": "Proyecto de resolución DIAN del 25 de noviembre de 2026"}
+  ],
+  "jornada": [
+    {"desde": "2025-07-15", "horas": 44, "divisor": 220, "norma": "Ley 2101 de 2021"},
+    {"desde": "2026-07-15", "horas": 42, "divisor": 210, "norma": "Ley 2101 de 2021"}
+  ],
+  "dominical": [
+    {"desde": "2025-07-01", "v": 0.8, "norma": "Ley 2466 de 2025"},
+    {"desde": "2026-07-01", "v": 0.9, "norma": "Ley 2466 de 2025"},
+    {"desde": "2027-07-01", "v": 1, "norma": "Ley 2466 de 2025"}
+  ],
+  "recargos": {"extra_diurna": 0.25, "extra_nocturna": 0.75, "nocturno": 0.35},
+  "salud": [
+    {
+      "desde": "2025-01-01",
+      "trabajador": [{"max": null, "t": 0.04}],
+      "empleador": 0.085,
+      "independiente": [{"max": null, "t": 0.125}],
+      "norma": "Ley 100 de 1993, art. 204"
+    }
+  ],
+  "pension": [
+    {"desde": "2025-01-01", "trabajador": 0.04, "empleador": 0.12, "independiente": 0.16, "norma": "Ley 100 de 1993, art. 20"},
+    {"desde": "2027-04-01", "trabajador": 0.04, "empleador": 0.12, "independiente": 0.16, "norma": "Ley 2381 de 2024, art. 20"}
+  ],
+  "solidaridad": [
+    {
+      "desde": "2025-01-01",
+      "norma": "Ley 100 de 1993, arts. 20 y 27",
+      "tramos": [{"min": 0, "t": 0}, {"min": 4, "t": 0.01}, {"min": 16, "t": 0.012}, {"min": 17, "t": 0.014}, {"min": 18, "t": 0.016}, {"min": 19, "t": 0.018}, {"min": 20, "t": 0.02}]
+    },
+    {
+      "desde": "2027-04-01",
+      "transicion_usa_anterior": true,
+      "norma": "Ley 2381 de 2024, art. 20",
+      "tramos": [{"min": 0, "t": 0}, {"min": 4, "t": 0.015}, {"min": 7, "t": 0.018}, {"min": 11, "t": 0.025}, {"min": 19, "t": 0.028}, {"mas": 20, "t": 0.03}]
+    }
+  ],
+  "exoneracion": [
+    {"desde": "2025-01-01", "tope": 10, "incluye_tope": false, "excedente": null, "norma": "Estatuto Tributario, art. 114-1"}
+  ],
+  "parafiscales": {"caja": 0.04, "sena": 0.02, "icbf": 0.03},
+  "arl": [
+    {"clase": "I", "t": 0.00522, "ej": "oficina, comercio, hogar"},
+    {"clase": "II", "t": 0.01044, "ej": "manufactura liviana, restaurantes"},
+    {"clase": "III", "t": 0.02436, "ej": "manufactura, talleres"},
+    {"clase": "IV", "t": 0.0435, "ej": "transporte, vigilancia"},
+    {"clase": "V", "t": 0.0696, "ej": "construcción, alturas, minería"}
+  ],
+  "retencion": [
+    {
+      "desde": "2025-01-01",
+      "norma": "Estatuto Tributario, arts. 383 y 388",
+      "tabla": [
+        {"min": 0, "t": 0, "mas_uvt": 0},
+        {"min": 95, "t": 0.19, "mas_uvt": 0},
+        {"min": 150, "t": 0.28, "mas_uvt": 10},
+        {"min": 360, "t": 0.33, "mas_uvt": 69},
+        {"min": 640, "t": 0.35, "mas_uvt": 162},
+        {"min": 945, "t": 0.37, "mas_uvt": 268},
+        {"min": 2300, "t": 0.39, "mas_uvt": 770}
+      ],
+      "exenta": 0.25,
+      "exenta_tope_anual": 790,
+      "limite": 0.4,
+      "limite_tope_anual": 1340,
+      "dependientes": 0.1,
+      "dependientes_tope": 32,
+      "vivienda_tope": 100,
+      "prepagada_tope": 16
+    }
+  ],
+  "topes": {"ibc": 25, "integral_min": 13, "integral_base": 0.7, "contratista_base": 0.4, "indemnizacion_alto": 10, "intereses_cesantias": 0.12}
+}
