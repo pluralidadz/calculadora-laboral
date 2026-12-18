@@ -2,7 +2,7 @@
 .pz-sal *{box-sizing:border-box;margin:0;padding:0}
 .pz-sal{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#111;background:#fff;max-width:680px;margin:0 auto;padding:1.5rem 1rem 3rem;-webkit-font-smoothing:antialiased;line-height:1.45}
 .pz-sal .head{margin-bottom:1.25rem}
-.pz-sal .head h2{font-size:24px;font-weight:700;line-height:1.2;color:#111;margin-bottom:.4rem;text-wrap:balance}
+.pz-sal .head h1{font-family:inherit;font-size:24px;font-weight:700;letter-spacing:normal;text-transform:none;line-height:1.2;color:#111;margin-bottom:.4rem;text-wrap:balance}
 .pz-sal .head p{font-size:14px;color:#555}
 .pz-sal .upd{display:inline-block;margin-top:9px;font-size:12px;font-weight:600;color:#bb0501;background:#fdf1f1;border:1px solid #f5c4c3;border-radius:20px;padding:3px 11px}
 .pz-sal .seg{display:grid;grid-template-columns:repeat(3,1fr);background:#f2f2f2;border-radius:8px;padding:3px;margin-bottom:14px}
@@ -46,7 +46,7 @@
 .pz-sal .f.menos b{color:#a30400}
 .pz-sal .nota{font-size:13px;line-height:1.5;border-radius:8px;padding:11px 14px;margin-top:10px;background:#fffaf0;border:1px solid #f0dfae;color:#5c4200}
 .pz-sal .nota.est{background:#fdf1f1;border-color:#f5c4c3;color:#7a0300}
-.pz-sal h3{font-size:18px;font-weight:700;margin:2.2rem 0 .7rem;color:#111}
+.pz-sal h2{font-family:inherit;line-height:1.3;font-size:18px;font-weight:700;margin:2.2rem 0 .7rem;color:#111}
 .pz-sal table{width:100%;border-collapse:collapse;font-size:14px;border:0}
 .pz-sal td{padding:10px 0;border:0;border-bottom:1px solid #eee;vertical-align:top;text-align:left}
 .pz-sal td:last-child{text-align:right;font-weight:600;white-space:nowrap;padding-left:12px;font-variant-numeric:tabular-nums}
@@ -71,7 +71,7 @@
 
 <div class="pz-sal" id="pzs">
   <div class="head">
-    <h2>Calcula tu salario y tu liquidación en Colombia</h2>
+    <h1>Calcula tu salario y tu liquidación en Colombia</h1>
     <p>Según la ley colombiana. Valores en pesos colombianos (COP).</p>
     <span class="upd">Cifras <span data-v="anio">__V_anio__</span> · actualizado al <span data-v="fecha">__V_fecha__</span></span>
   </div>
@@ -168,7 +168,7 @@
 
   <div class="res" id="pzs-res" aria-live="polite"></div>
 
-  <h3>Cifras laborales <span data-v="anio">__V_anio__</span> en Colombia</h3>
+  <h2>Cifras laborales <span data-v="anio">__V_anio__</span> en Colombia</h2>
   <table><tbody>
     <tr><td>Salario mínimo mensual<small data-v="smmlv_n">__V_smmlv_n__</small></td><td data-v="smmlv">__V_smmlv__</td></tr>
     <tr><td>Auxilio de transporte<small data-v="auxilio_n">__V_auxilio_n__</small></td><td data-v="auxilio">__V_auxilio__</td></tr>
@@ -179,7 +179,7 @@
   </tbody></table>
 
   <div class="faq">
-    <h3>Preguntas frecuentes</h3>
+    <h2>Preguntas frecuentes</h2>
     <details><summary>¿Cómo se calcula la liquidación en Colombia?</summary><p>Se suman las cesantías, sus intereses, la prima de servicios, las vacaciones sin disfrutar y el salario pendiente. Si hubo despido sin justa causa, también la indemnización. Las cesantías y la prima se calculan sobre el sueldo más el auxilio de transporte; las vacaciones, solo sobre el sueldo.</p></details>
     <details><summary>¿Si renuncio me pagan liquidación?</summary><p>Sí. Al renunciar recibes todas las prestaciones, las vacaciones y el salario pendiente. Lo único que no se paga es la indemnización por despido.</p></details>
     <details><summary>¿Cuánto le queda a quien gana el salario mínimo en <span data-v="anio">__V_anio__</span>?</summary><p>Con auxilio de transporte recibe <span data-v="neto">__V_neto__</span> al mes, después de descontar 4 % de salud y 4 % de pensión. El auxilio no tiene descuentos.</p></details>
